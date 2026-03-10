@@ -1,0 +1,83 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block page_title %}<title>Products - Molla eCommerce</title>{% endblock %}
+{% block meta_keywords %}<meta name="keywords" content="products, shop">{% endblock %}
+{% block meta_description %}<meta name="description" content="Product listing page">{% endblock %}
+
+{% block content %}
+<main class="main">
+    <div class="page-header text-center" style="background-image: url('{% static 'images/page-header-bg.jpg' %}')">
+        <div class="container">
+            <h1 class="page-title">Products<span>Shop</span></h1>
+        </div>
+    </div>
+
+    <nav aria-label="breadcrumb" class="breadcrumb-nav mb-2">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'shared:home' %}">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Products</li>
+            </ol>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <div class="container">
+            <div class="toolbox mb-3">
+                <div class="toolbox-left">
+                    <div class="toolbox-info">
+                        Showing <span>{{ products|length }}</span> Products
+                    </div>
+                </div>
+            </div>
+
+            <div class="products mb-3">
+                {% for product in products %}
+                <div class="product product-list mb-2">
+                    <div class="row">
+                        <div class="col-6 col-lg-3">
+                            <figure class="product-media">
+                                {% if product.is_new %}<span class="product-label label-new">New</span>{% endif %}
+                                {% if product.is_sale %}<span class="product-label label-sale">Sale</span>{% endif %}
+                                <a href="{% url 'products:product-detail' product.id %}">
+                                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                                </a>
+                            </figure>
+                        </div>
+
+                        <div class="col-6 col-lg-3 order-lg-last">
+                            <div class="product-list-action">
+                                <div class="product-price">
+                                    {% if product.old_price %}
+                                    <span class="new-price">${{ product.price }}</span>
+                                    <span class="old-price">Was ${{ product.old_price }}</span>
+                                    {% else %}
+                                    ${{ product.price }}
+                                    {% endif %}
+                                </div>
+                                <a href="{% url 'products:product-detail' product.id %}" class="btn-product btn-cart"><span>view details</span></a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="product-body product-action-inner">
+                                <div class="product-cat">
+                                    <a href="#">{{ product.category.name }}</a>
+                                </div>
+                                <h3 class="product-title"><a href="{% url 'products:product-detail' product.id %}">{{ product.name }}</a></h3>
+                                <div class="product-content">
+                                    <p>Created {{ product.created_at|date:"M d, Y" }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No products yet. Add products in admin panel.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

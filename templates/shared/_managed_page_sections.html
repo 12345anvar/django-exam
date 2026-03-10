@@ -1,0 +1,17 @@
+{% if page_sections %}
+<section class="container py-4">
+    {% for section in page_sections %}
+    <div class="mb-4 p-3 border rounded">
+        {% if section.heading %}<h3 class="mb-2">{{ section.heading }}</h3>{% endif %}
+        {% if section.subheading %}<h5 class="mb-2 text-muted">{{ section.subheading }}</h5>{% endif %}
+        {% if section.body %}<p class="mb-2">{{ section.body }}</p>{% endif %}
+        {% if section.image %}
+        <img src="{{ section.image.url }}" alt="{{ section.name }}" class="img-fluid mb-2">
+        {% endif %}
+        {% if section.link_text and section.link_url %}
+        <a href="{{ section.link_url }}" class="btn btn-primary btn-sm">{{ section.link_text }}</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</section>
+{% endif %}

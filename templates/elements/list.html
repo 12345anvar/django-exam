@@ -1,0 +1,157 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block page_title %}<title>Elements - Molla eCommerce</title>{% endblock %}
+{% block meta_keywords %}<meta name="keywords" content="elements">{% endblock %}
+{% block meta_description %}<meta name="description" content="Elements page for Molla eCommerce">{% endblock %}
+
+{% block content %}
+<main class="main">
+        	<div class="page-header text-center" style="background-image: url('{% static 'images/page-header-bg.jpg' %}')">
+        		<div class="container">
+        			<h1 class="page-title">Elements List<span>Elements</span></h1>
+        		</div><!-- End .container -->
+        	</div><!-- End .page-header -->
+            <nav aria-label="breadcrumb" class="breadcrumb-nav">
+                <div class="container">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'shared:home' %}">Home</a></li>
+                        <li class="breadcrumb-item active">Elements</li>
+                    </ol>
+                </div><!-- End .container -->
+            </nav><!-- End .breadcrumb-nav -->
+
+            <div class="page-content">
+                <div class="container">
+                    <div class="row elements">
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-accordions' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>accordions</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-banners' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>banners</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-blog-posts' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>blog posts</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-buttons' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>buttons</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-cta' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>call to action</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-icon-boxes' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>icon boxes</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-portfolio' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>portfolio</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-product-category' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>product categories</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-products' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>products</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-tabs' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>tabs</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-testimonials' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>testimonials</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-titles' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>titles</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-typography' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>typography</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-xl-5col col-lg-4 col-md-3 col-6">
+                            <a href="{% url 'shared:elements-video-banners' %}" class="element-type">
+                                <div class="element">
+                                    <i class="element-img"></i>
+                                    <i class="element-hover-img"></i>
+                                    <p>video</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- End .page-content -->
+        </main>
+{% endblock %}

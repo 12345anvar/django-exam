@@ -1,0 +1,117 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+
+{% block page_title %}<title>Login - Molla eCommerce</title>{% endblock %}
+{% block meta_keywords %}<meta name="keywords" content="login">{% endblock %}
+{% block meta_description %}<meta name="description" content="Login page for Molla eCommerce">{% endblock %}
+
+{% block content %}
+<main class="main">
+    <nav aria-label="breadcrumb" class="breadcrumb-nav border-0 mb-0">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'shared:home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Login</li>
+            </ol>
+        </div>
+    </nav>
+
+    <div class="login-page bg-image pt-8 pb-8 pt-md-12 pb-md-12 pt-lg-17 pb-lg-17" style="background-image: url('{% static 'images/backgrounds/login-bg.jpg' %}')">
+        <div class="container">
+            <div class="form-box">
+                {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="form-tab">
+                    <ul class="nav nav-pills nav-fill" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link {% if active_tab == 'signin' %}active{% endif %}" id="signin-tab-2" data-toggle="tab" href="#signin-2" role="tab" aria-controls="signin-2" aria-selected="{% if active_tab == 'signin' %}true{% else %}false{% endif %}">Sign In</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if active_tab == 'register' %}active{% endif %}" id="register-tab-2" data-toggle="tab" href="#register-2" role="tab" aria-controls="register-2" aria-selected="{% if active_tab == 'register' %}true{% else %}false{% endif %}">Register</a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade {% if active_tab == 'signin' %}show active{% endif %}" id="signin-2" role="tabpanel" aria-labelledby="signin-tab-2">
+                            <form method="post" action="{% url 'users:login' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="signin">
+
+                                {% if login_form.non_field_errors %}
+                                <div class="alert alert-danger">{{ login_form.non_field_errors }}</div>
+                                {% endif %}
+
+                                <div class="form-group">
+                                    {{ login_form.username.label_tag }}
+                                    {{ login_form.username }}
+                                    {% if login_form.username.errors %}<small class="text-danger">{{ login_form.username.errors|striptags }}</small>{% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    {{ login_form.password.label_tag }}
+                                    {{ login_form.password }}
+                                    {% if login_form.password.errors %}<small class="text-danger">{{ login_form.password.errors|striptags }}</small>{% endif %}
+                                </div>
+
+                                <div class="form-footer">
+                                    <button type="submit" class="btn btn-outline-primary-2">
+                                        <span>LOG IN</span>
+                                        <i class="icon-long-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane fade {% if active_tab == 'register' %}show active{% endif %}" id="register-2" role="tabpanel" aria-labelledby="register-tab-2">
+                            <form method="post" action="{% url 'users:login' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="register">
+
+                                {% if register_form.non_field_errors %}
+                                <div class="alert alert-danger">{{ register_form.non_field_errors }}</div>
+                                {% endif %}
+
+                                <div class="form-group">
+                                    {{ register_form.username.label_tag }}
+                                    {{ register_form.username }}
+                                    {% if register_form.username.errors %}<small class="text-danger">{{ register_form.username.errors|striptags }}</small>{% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    {{ register_form.email.label_tag }}
+                                    {{ register_form.email }}
+                                    {% if register_form.email.errors %}<small class="text-danger">{{ register_form.email.errors|striptags }}</small>{% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    {{ register_form.password1.label_tag }}
+                                    {{ register_form.password1 }}
+                                    {% if register_form.password1.errors %}<small class="text-danger">{{ register_form.password1.errors|striptags }}</small>{% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    {{ register_form.password2.label_tag }}
+                                    {{ register_form.password2 }}
+                                    {% if register_form.password2.errors %}<small class="text-danger">{{ register_form.password2.errors|striptags }}</small>{% endif %}
+                                </div>
+
+                                <div class="form-footer">
+                                    <button type="submit" class="btn btn-outline-primary-2">
+                                        <span>SIGN UP</span>
+                                        <i class="icon-long-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
